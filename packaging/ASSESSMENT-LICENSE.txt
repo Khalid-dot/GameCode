@@ -1,0 +1,3 @@
+GameCode technical assessment prototype
+Evaluation access lasts 48 hours from local initialization.
+Third-party notices are included alongside the installed application.

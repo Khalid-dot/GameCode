@@ -1,0 +1,4 @@
+#!/bin/sh
+cd "$HOME/Documents" || exit 1
+launcher_dir="$(cd "$(dirname "$0")/../../.." && pwd)"
+exec "$launcher_dir/GameCode" --gui
