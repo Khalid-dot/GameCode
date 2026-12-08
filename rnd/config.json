@@ -1,0 +1,185 @@
+{
+  "budget": {
+    "daily_usd_cap": 1.00,
+    "per_turn_usd_cap": 0.05,
+    "max_free_retries": 1,
+    "max_monitor_calls": 1
+  },
+  "context": {
+    "max_digest_chars": 2000,
+    "max_last_turn_chars": 1600,
+    "max_diff_chars": 8000,
+    "legacy_history_limit_chars": 18000
+  },
+  "escalation": {
+    "min_reviewer_confidence": 0.85,
+    "always_monitor_on_write_agents": ["agent3"]
+  },
+  "providers": {
+    "google": {
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "env_key": "GEMINI_API_KEY"
+    },
+    "openrouter": {
+      "base_url": "https://openrouter.ai/api/v1",
+      "env_key": "OPENROUTER_API_KEY",
+      "zdr_enforce_for_paid": true
+    },
+    "opencode": {
+      "env_key": "OPENCODE_API_KEY",
+      "engine_binary": "build/gamecode-engine"
+    }
+  },
+  "model_pricing_usd_per_1m": {
+    "gemini-3.1-flash-lite": {"input": 0.10, "output": 0.40},
+    "gemini-3.5-flash-lite": {"input": 0.10, "output": 0.40},
+    "gemini-3.5-flash": {"input": 0.30, "output": 1.20},
+    "gemini-3.8-flash": {"input": 0.30, "output": 1.20},
+    "gemini-4-neon": {"input": 0.30, "output": 1.20},
+    "gemini-4-carbon": {"input": 0.75, "output": 3.00},
+    "gemini-4-hydrogen": {"input": 1.25, "output": 5.00},
+    "anthropic/claude-haiku-4.5": {"input": 0.80, "output": 4.00},
+    "anthropic/claude-sonnet-4.5": {"input": 3.00, "output": 15.00}
+  },
+  "model_catalog": {
+    "free_worker_primary": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "fallbacks": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "nvidia/nemotron-3.5-lightning:free"
+      ],
+      "family": "nvidia",
+      "input_usd_per_1m": 0.0,
+      "output_usd_per_1m": 0.0
+    },
+    "free_reviewer_primary": {
+      "provider": "openrouter",
+      "model": "particle-ai/particle-1:free",
+      "fallbacks": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "openrouter/free"
+      ],
+      "family": "particle",
+      "input_usd_per_1m": 0.0,
+      "output_usd_per_1m": 0.0
+    },
+    "free_reviewer_docs": {
+      "provider": "openrouter",
+      "model": "particle-ai/particle-1:free",
+      "fallbacks": [
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "openrouter/free"
+      ],
+      "family": "particle",
+      "input_usd_per_1m": 0.0,
+      "output_usd_per_1m": 0.0
+    },
+    "monitor_fast": {
+      "provider": "google",
+      "model": "gemini-3.1-flash-lite",
+      "fallbacks": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.8-flash"
+      ],
+      "family": "gemini",
+      "input_usd_per_1m": 0.10,
+      "output_usd_per_1m": 0.40
+    },
+    "monitor_frontier": {
+      "provider": "google",
+      "model": "gemini-4-hydrogen",
+      "fallbacks": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite"
+      ],
+      "family": "gemini",
+      "input_usd_per_1m": 1.25,
+      "output_usd_per_1m": 5.00
+    },
+    "monitor_claude_future": {
+      "provider": "openrouter",
+      "model": "anthropic/claude-sonnet-4.5",
+      "fallbacks": [
+        "anthropic/claude-haiku-4.5"
+      ],
+      "family": "claude",
+      "input_usd_per_1m": 3.00,
+      "output_usd_per_1m": 15.00
+    }
+  },
+  "token_caps": {
+    "worker": 2400,
+    "reviewer": 900,
+    "monitor_audit": 1600,
+    "monitor_blueprint": 900,
+    "monitor_patch": 1600,
+    "digest": 350
+  },
+  "agents": {
+    "plan": {
+      "label": "Plan",
+      "tier": 1,
+      "pattern": "cascade",
+      "read_only": true,
+      "worker": "free_worker_primary",
+      "reviewer": null,
+      "monitor": "monitor_fast"
+    },
+    "agent5": {
+      "label": "Agent5 · Documentation",
+      "tier": 2,
+      "pattern": "cascade",
+      "read_only": false,
+      "worker": "free_worker_primary",
+      "reviewer": "free_reviewer_docs",
+      "monitor": null
+    },
+    "agent4": {
+      "label": "Agent4 · Quality",
+      "tier": 3,
+      "pattern": "cascade",
+      "read_only": false,
+      "worker": "free_worker_primary",
+      "reviewer": "free_reviewer_primary",
+      "monitor": "monitor_fast"
+    },
+    "agent1": {
+      "label": "Agent1 · Architecture",
+      "tier": 3,
+      "pattern": "architect_led",
+      "read_only": true,
+      "worker": "free_worker_primary",
+      "reviewer": "free_reviewer_primary",
+      "monitor": "monitor_frontier"
+    },
+    "agent2": {
+      "label": "Agent2 · Unity (C#)",
+      "tier": 3,
+      "pattern": "cascade",
+      "read_only": false,
+      "worker": "free_worker_primary",
+      "reviewer": "free_reviewer_primary",
+      "monitor": "monitor_fast"
+    },
+    "agent3": {
+      "label": "Agent3 · Unreal (C++)",
+      "tier": 3,
+      "pattern": "cascade",
+      "read_only": false,
+      "worker": "free_worker_primary",
+      "reviewer": "free_reviewer_primary",
+      "monitor": "monitor_frontier"
+    },
+    "build": {
+      "label": "Build (Adaptive)",
+      "tier": 3,
+      "pattern": "adaptive",
+      "read_only": false,
+      "worker": "free_worker_primary",
+      "reviewer": "free_reviewer_primary",
+      "monitor": "monitor_fast"
+    }
+  }
+}
+

@@ -1,0 +1,108 @@
+[
+  {
+    "id": "plan-01",
+    "agent": "plan",
+    "expected_lang": null,
+    "is_write_task": false,
+    "prompt": "Outline a concise 4-step plan for adding a save/load checkpoint system to a Unity 2D platformer in C#."
+  },
+  {
+    "id": "docs-01",
+    "agent": "agent5",
+    "expected_lang": null,
+    "is_write_task": true,
+    "prompt": "Write concise Markdown documentation explaining how to integrate a Unity HealthComponent and verify it in Play Mode."
+  },
+  {
+    "id": "unity-01",
+    "agent": "agent2",
+    "expected_lang": "csharp",
+    "is_write_task": true,
+    "prompt": "Implement a zero-allocation Unity C# HealthComponent MonoBehaviour with Awake initialization, ApplyDamage, and an OnHealthChanged event."
+  },
+  {
+    "id": "unity-02",
+    "agent": "agent2",
+    "expected_lang": "csharp",
+    "is_write_task": true,
+    "prompt": "Write a Unity C# ObjectPool<T> utility class for projectiles that avoids heap allocations during Update()."
+  },
+  {
+    "id": "unity-03",
+    "agent": "agent2",
+    "expected_lang": "csharp",
+    "is_write_task": true,
+    "prompt": "Implement a Unity C# ScriptableObject WeaponConfig asset and a WeaponController that caches references in Awake without calling FindObjectOfType."
+  },
+  {
+    "id": "unreal-01",
+    "agent": "agent3",
+    "expected_lang": "cpp",
+    "is_write_task": true,
+    "prompt": "Write an Unreal Engine 5 C++ AActor header and minimal Tick implementation with a UPROPERTY TObjectPtr<USceneComponent> root."
+  },
+  {
+    "id": "unreal-02",
+    "agent": "agent3",
+    "expected_lang": "cpp",
+    "is_write_task": true,
+    "prompt": "Implement a replicated Unreal C++ Health actor using UPROPERTY(ReplicatedUsing=OnRep_Health), HasAuthority() check, and GetLifetimeReplicatedProps."
+  },
+  {
+    "id": "unreal-03",
+    "agent": "agent3",
+    "expected_lang": "cpp",
+    "is_write_task": true,
+    "prompt": "Refactor an Unreal C++ UActorComponent that holds a raw pointer to a UObject into safe GC-tracked UPROPERTY or TWeakObjectPtr usage."
+  },
+  {
+    "id": "arch-01",
+    "agent": "agent1",
+    "expected_lang": null,
+    "is_write_task": false,
+    "prompt": "Design a decoupled inventory architecture for a Unity C# RPG supporting stacking, serialization, and UI observers without circular dependencies."
+  },
+  {
+    "id": "arch-02",
+    "agent": "agent1",
+    "expected_lang": null,
+    "is_write_task": false,
+    "prompt": "Design a server-authoritative Unreal C++ ability cooldown and network replication architecture minimizing bandwidth per tick."
+  },
+  {
+    "id": "qual-01",
+    "agent": "agent4",
+    "expected_lang": "csharp",
+    "is_write_task": false,
+    "prompt": "Write a C# NUnit test fixture verifying HealthComponent clamps damage at zero and ignores negative damage inputs."
+  },
+  {
+    "id": "qual-02",
+    "agent": "agent4",
+    "expected_lang": "cpp",
+    "is_write_task": false,
+    "prompt": "Review and provide a fixed Unreal C++ snippet eliminating a null-dereference race when an actor is destroyed mid-Tick."
+  },
+  {
+    "id": "build-low-01",
+    "agent": "build",
+    "expected_lang": null,
+    "is_write_task": false,
+    "prompt": "Explain the difference between Awake and Start in Unity MonoBehaviour lifecycle."
+  },
+  {
+    "id": "build-med-01",
+    "agent": "build",
+    "expected_lang": "csharp",
+    "is_write_task": true,
+    "prompt": "Create a small Unity C# Timer struct with Tick(float deltaTime) and IsFinished property."
+  },
+  {
+    "id": "build-high-01",
+    "agent": "build",
+    "expected_lang": "cpp",
+    "is_write_task": true,
+    "prompt": "Implement a thread-safe Unreal C++ state machine component with replicated state transitions and UPROPERTY state tracking."
+  }
+]
+
